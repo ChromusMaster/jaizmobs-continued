@@ -75,7 +75,7 @@ public class StarFishLeaderEntity extends Mob implements AnimatedMob {
         public boolean canUse() {
             double f;
             double e;
-            MoveControl moveControl = this.starfishleader.getMoveControl();
+            MoveControl<?> moveControl = this.starfishleader.getMoveControl();
             if (!moveControl.hasWanted()) {
                 return true;
             }

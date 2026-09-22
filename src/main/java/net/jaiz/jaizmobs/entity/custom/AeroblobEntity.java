@@ -82,7 +82,7 @@ public class AeroblobEntity extends Mob implements AnimatedMob {
         public boolean canUse() {
             double f;
             double e;
-            MoveControl moveControl = this.aeroblob.getMoveControl();
+            MoveControl<?> moveControl = this.aeroblob.getMoveControl();
             if (!moveControl.hasWanted()) {
                 return true;
             }

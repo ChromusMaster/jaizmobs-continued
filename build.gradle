@@ -57,13 +57,78 @@ dependencies {
 	
 }
 
+// Resources tied to item mechanics that are intentionally disabled in ModItems.
+// Keep this deny-list here as well as removing the source files so an in-place
+// update over an older checkout cannot accidentally package stale datapack files.
+def deferredContentResources = [
+	"data/minecraft/tags/item/pig_food.json",
+	"data/jaizmod/recipe/atlas_cedar_sapling_from_fruit.json",
+	"data/jaizmod/recipe/bismarck_palm_sapling_from_fruit.json",
+	"data/jaizmod/recipe/cannonball_sapling_from_fruit.json",
+	"data/jaizmod/recipe/cannonball_shell_to_bowl.json",
+	"data/jaizmod/recipe/cumaru_bean_to_brown_dye.json",
+	"data/jaizmod/recipe/cumaru_sapling_from_fruit.json",
+	"data/jaizmod/recipe/ebony_fruit_to_black_dye.json",
+	"data/jaizmod/recipe/ebony_sapling_from_fruit.json",
+	"data/jaizmod/recipe/flamboyant_pod_to_orange_dye.json",
+	"data/jaizmod/recipe/flamboyant_sapling_from_fruit.json",
+	"data/jaizmod/recipe/sequoia_sapling_from_fruit.json",
+	"data/jaizmod/advancement/recipes/building_blocks/atlas_cedar_sapling_from_fruit.json",
+	"data/jaizmod/advancement/recipes/building_blocks/bismarck_palm_sapling_from_fruit.json",
+	"data/jaizmod/advancement/recipes/building_blocks/cannonball_sapling_from_fruit.json",
+	"data/jaizmod/advancement/recipes/building_blocks/cumaru_sapling_from_fruit.json",
+	"data/jaizmod/advancement/recipes/building_blocks/ebony_sapling_from_fruit.json",
+	"data/jaizmod/advancement/recipes/building_blocks/flamboyant_sapling_from_fruit.json",
+	"data/jaizmod/advancement/recipes/building_blocks/sequoia_sapling_from_fruit.json"
+]
+
 processResources {
 	inputs.property "version", modVersionValue
+
+	deferredContentResources.each { exclude it }
 
 	filesMatching("fabric.mod.json") {
 		expand "version": modVersionValue
 	}
 }
+
+def deferredItemIds = [
+	"jaizmod:cannonball_pulp",
+	"jaizmod:atlas_cedar_cone",
+	"jaizmod:bismarck_palm_fruit",
+	"jaizmod:cannonball_fruit",
+	"jaizmod:cannonball_shell",
+	"jaizmod:cumaru_bean",
+	"jaizmod:ebony_fruit",
+	"jaizmod:flamboyant_pod",
+	"jaizmod:sequoia_cone"
+]
+
+tasks.register("verifyDeferredContentNotPackaged") {
+	dependsOn tasks.named("processResources")
+	doLast {
+		def outputRoot = layout.buildDirectory.dir("resources/main").get().asFile
+		def leakedFiles = deferredContentResources.findAll { new File(outputRoot, it).exists() }
+		if (!leakedFiles.isEmpty()) {
+			throw new GradleException("Deferred JAIZ resources leaked into processed resources: ${leakedFiles.join(', ')}")
+		}
+
+		def leakedRefs = []
+		fileTree(outputRoot) { include "data/**/*.json" }.each { resourceFile ->
+			def text = resourceFile.getText("UTF-8")
+			deferredItemIds.each { itemId ->
+				if (text.contains(itemId)) {
+					leakedRefs << "${resourceFile}: ${itemId}"
+				}
+			}
+		}
+		if (!leakedRefs.isEmpty()) {
+			throw new GradleException("Deferred JAIZ item references leaked into processed datapack: ${leakedRefs.join('; ')}")
+		}
+	}
+}
+
+check.dependsOn tasks.named("verifyDeferredContentNotPackaged")
 
 tasks.withType(JavaCompile).configureEach {
 	it.options.release = 25

@@ -176,10 +176,9 @@ public class BanditEntity extends Monster {
         super.tick();
         peacefulTime--;
 
-        if (this.getTarget() != null) {
-            if (this.getTarget().isAlwaysTicking() && isPeaceful()) {
-                this.setTarget(null);
-            }
+        LivingEntity target = this.getTarget();
+        if (target != null && target.isAlwaysTicking() && isPeaceful()) {
+            this.setTarget(null);
         }
 
         if (this.level().isClientSide()) {
@@ -217,13 +216,12 @@ public class BanditEntity extends Monster {
 
         @Override
         public boolean canUse() {
-            if(bandit.getTarget() != null){
-            return bandit.getTarget().getMainHandItem().is(ModItems.MACUAHUITL)
-                    && bandit.getTarget().isUsingItem()
-                    && bandit.getTarget().getOffhandItem().is(Items.SHIELD)
+            LivingEntity target = bandit.getTarget();
+            return target != null
+                    && target.getMainHandItem().is(ModItems.MACUAHUITL)
+                    && target.isUsingItem()
+                    && target.getOffhandItem().is(Items.SHIELD)
                     && super.canUse();
-            }
-            return false;
         }
     }
 

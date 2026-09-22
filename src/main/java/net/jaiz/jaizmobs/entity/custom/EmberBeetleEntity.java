@@ -83,7 +83,7 @@ public class EmberBeetleEntity extends Mob implements AnimatedMob {
         public boolean canUse() {
             double f;
             double e;
-            MoveControl moveControl = this.emberBeetle.getMoveControl();
+            MoveControl<?> moveControl = this.emberBeetle.getMoveControl();
             if (!moveControl.hasWanted()) {
                 return true;
             }

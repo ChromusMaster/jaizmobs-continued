@@ -58,7 +58,7 @@ public class ButterflyEntity extends Animal implements Bottlable {
     public ButterflyEntity(EntityType<? extends Animal> entityType, Level world) {
         super(entityType, world);
         this.xpReward = 4;
-        this.moveControl = new FlyingMoveControl(this, 20, true);
+        this.moveControl = new FlyingMoveControl<>(this, 20, true);
         this.lookControl = new ButterflyLookControl(this);
         this.setPathfindingMalus(PathType.FIRE_IN_NEIGHBOR, -1.0f);
         this.setPathfindingMalus(PathType.WATER, -1.0f);

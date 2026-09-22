@@ -85,18 +85,19 @@ public class EntityBottle extends Item {
             } else {
                 blockPos2 = blockPos.relative(direction);
             }
-            if (context.getPlayer() != null) {
-                ItemStack itemStack = context.getPlayer().getItemInHand(context.getHand());
-                this.onEmptied(context.getPlayer(), world, itemStack, blockPos2);
-                if (context.getPlayer() instanceof ServerPlayer) {
-                    CriteriaTriggers.PLACED_BLOCK.trigger((ServerPlayer) context.getPlayer(), blockPos2, itemStack);
+            Player player = context.getPlayer();
+            if (player != null) {
+                ItemStack itemStack = player.getItemInHand(context.getHand());
+                this.onEmptied(player, world, itemStack, blockPos2);
+                if (player instanceof ServerPlayer serverPlayer) {
+                    CriteriaTriggers.PLACED_BLOCK.trigger(serverPlayer, blockPos2, itemStack);
                 }
-                context.getPlayer().awardStat(Stats.ITEM_USED.get(this));
-                ItemStack itemStack2 = getEmptiedStack(itemStack, context.getPlayer());
-                if (!context.getPlayer().hasInfiniteMaterials()) {
+                player.awardStat(Stats.ITEM_USED.get(this));
+                ItemStack itemStack2 = getEmptiedStack(itemStack, player);
+                if (!player.hasInfiniteMaterials()) {
                     itemStack.shrink(1);
                 }
-                context.getPlayer().setItemInHand(context.getHand(), itemStack2);
+                player.setItemInHand(context.getHand(), itemStack2);
                 return InteractionResult.SUCCESS.heldItemTransformedTo(itemStack2);
             }
         }
