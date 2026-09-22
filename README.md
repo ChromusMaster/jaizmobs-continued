@@ -16,8 +16,8 @@ Existing worlds remain usable. New trees and guarana generate only in chunks exp
 
 - Minecraft Java 26.2
 - Java 25
-- Fabric Loader 0.19.3 or newer
-- Fabric API 0.158.0+26.2
+- Fabric Loader 0.19.5 or newer
+- Fabric API 0.161.0+26.2
 - TerraBlender 26.2-26.2.0.0.2
 
 Terraform Wood API 17.0.1 is bundled with the mod.

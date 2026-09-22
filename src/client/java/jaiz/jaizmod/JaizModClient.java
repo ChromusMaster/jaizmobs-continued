@@ -28,12 +28,12 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.particle.AshParticle;
 import net.minecraft.client.particle.EndRodParticle;
 import net.minecraft.client.particle.FallingLeavesParticle;
 import net.minecraft.client.particle.WaterDropParticle;
 import net.minecraft.client.color.block.BlockTintSources;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.world.level.block.Blocks;
 import java.util.List;
@@ -45,26 +45,26 @@ public class JaizModClient implements ClientModInitializer {
 
 		ModBoats.ALL.forEach(TerraformBoatClientHelper::registerModelLayers);
 
-		EntityRendererRegistry.register(ModEntities.BUTTERFLY, ButterflyRenderer::new);
+		EntityRenderers.register(ModEntities.BUTTERFLY, ButterflyRenderer::new);
 		ModelLayerRegistry.registerModelLayer(ModModelLayers.BUTTERFLY, Butterfly::getTexturedModelData);
 
-		EntityRendererRegistry.register(ModEntities.CATERPILLAR, CaterpillarRenderer::new);
+		EntityRenderers.register(ModEntities.CATERPILLAR, CaterpillarRenderer::new);
 		ModelLayerRegistry.registerModelLayer(ModModelLayers.CATERPILLAR, Caterpillar::getTexturedModelData);
 
-		EntityRendererRegistry.register(ModEntities.DRAGONFLY, DragonflyRenderer::new);
+		EntityRenderers.register(ModEntities.DRAGONFLY, DragonflyRenderer::new);
 		ModelLayerRegistry.registerModelLayer(ModModelLayers.DRAGONFLY, DragonFly::getTexturedModelData);
 
-		EntityRendererRegistry.register(ModEntities.FIRE_FLY_SWARM, FireflyRenderer::new);
+		EntityRenderers.register(ModEntities.FIRE_FLY_SWARM, FireflyRenderer::new);
 		ModelLayerRegistry.registerModelLayer(ModModelLayers.FIRE_FLY_SWARM, Fireflies::getTexturedModelData);
 
-		EntityRendererRegistry.register(ModEntities.SNAIL, SnailRenderer::new);
+		EntityRenderers.register(ModEntities.SNAIL, SnailRenderer::new);
 		ModelLayerRegistry.registerModelLayer(ModModelLayers.SNAIL, Snail::getTexturedModelData);
 
-		EntityRendererRegistry.register(ModEntities.GUANO, ThrownItemRenderer::new);
-		EntityRendererRegistry.register(ModEntities.GLOWBALL, ThrownItemRenderer::new);
-		EntityRendererRegistry.register(ModEntities.DYNAMITE, ThrownItemRenderer::new);
+		EntityRenderers.register(ModEntities.GUANO, ThrownItemRenderer::new);
+		EntityRenderers.register(ModEntities.GLOWBALL, ThrownItemRenderer::new);
+		EntityRenderers.register(ModEntities.DYNAMITE, ThrownItemRenderer::new);
 
-		EntityRendererRegistry.register(ModEntities.FRUIT_BAT, FruitBatRenderer::new);
+		EntityRenderers.register(ModEntities.FRUIT_BAT, FruitBatRenderer::new);
 		ModelLayerRegistry.registerModelLayer(ModModelLayers.FRUIT_BAT, FruitBat::getTexturedModelData);
 
 		BlockColorRegistry.register(List.of(BlockTintSources.foliage()), ModBlocks.MAHOGANY_LEAVES,
@@ -74,10 +74,10 @@ public class JaizModClient implements ClientModInitializer {
 				.map(ModWoodSets.WoodSet::leaves)
 				.toArray(net.minecraft.world.level.block.Block[]::new));
 
-		EntityRendererRegistry.register(ModEntities.MASON_MOUTH, MasonMouthRenderer::new);
+		EntityRenderers.register(ModEntities.MASON_MOUTH, MasonMouthRenderer::new);
 		ModelLayerRegistry.registerModelLayer(ModModelLayers.MASON_MOUTH, Masonmouth::getTexturedModelData);
 
-		EntityRendererRegistry.register(ModEntities.BANDIT, BanditRenderer::new);
+		EntityRenderers.register(ModEntities.BANDIT, BanditRenderer::new);
 		ModelLayerRegistry.registerModelLayer(ModModelLayers.BANDIT, Bandit::getTexturedModelData);
 
 		ParticleProviderRegistry.getInstance().register(JaizMod.STINK_PARTICLE, AshParticle.Provider::new);

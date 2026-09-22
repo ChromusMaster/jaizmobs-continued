@@ -25,7 +25,9 @@ public class FireflyRenderer<T extends FireFlySwarmEntity> extends MobRenderer<T
         return new FireFlyRenderState();
     }
 
-    public void extractRenderState(FireFlySwarmEntity entity, FireFlyRenderState state, float f) {
+    @Override
+    public void extractRenderState(T entity, FireFlyRenderState state, float f) {
+        super.extractRenderState(entity, state, f);
         state.flyingAnimationState.copyFrom(entity.fireflyAnimationState);
     }
 

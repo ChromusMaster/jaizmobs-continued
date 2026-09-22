@@ -3,9 +3,6 @@ package jaiz.jaizmod.entity.butterfly;
 import com.google.common.collect.Maps;
 import jaiz.jaizmod.JaizMod;
 import jaiz.jaizmod.entity.ModModelLayers;
-import jaiz.jaizmod.entity.bandit.Bandit;
-import jaiz.jaizmod.entity.bandit.BanditEntity;
-import jaiz.jaizmod.entity.bandit.BanditRenderState;
 import java.util.Map;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -79,20 +76,21 @@ public class ButterflyRenderer extends MobRenderer<ButterflyEntity, ButterflyRen
         }
     }
 
+    @Override
     public void extractRenderState(ButterflyEntity butterfly, ButterflyRenderState butterflyState, float f) {
         super.extractRenderState(butterfly, butterflyState, f);
-        butterflyState.isEm = "emchmu".equals(ChatFormatting.stripFormatting(butterfly.getName().getString()));
-        butterflyState.isEm = "em".equals(ChatFormatting.stripFormatting(butterfly.getName().getString()));
-        butterflyState.isSpprinkles = "spprinkles".equals(ChatFormatting.stripFormatting(butterfly.getName().getString()));
-        butterflyState.isRomeo = "Romeo".equals(ChatFormatting.stripFormatting(butterfly.getName().getString()));
-        butterflyState.isRomeo = "RomeoSnowblitz".equals(ChatFormatting.stripFormatting(butterfly.getName().getString()));
-        butterflyState.isDernevs = "dernevs".equals(ChatFormatting.stripFormatting(butterfly.getName().getString()));
-        butterflyState.isEpiccool = "epiccool".equals(ChatFormatting.stripFormatting(butterfly.getName().getString()));
-        butterflyState.isEthantianyu = "Ethantianyu".equals(ChatFormatting.stripFormatting(butterfly.getName().getString()));
-        butterflyState.isTBK = "TBK".equals(ChatFormatting.stripFormatting(butterfly.getName().getString()));
-        butterflyState.isMeatGrinder = "MeatGrinder".equals(ChatFormatting.stripFormatting(butterfly.getName().getString()));
-        butterflyState.isZuper = "ZuperZ".equals(ChatFormatting.stripFormatting(butterfly.getName().getString()));
-        butterflyState.isZuperShiny = "ZuperZShiny".equals(ChatFormatting.stripFormatting(butterfly.getName().getString()));
+
+        String name = ChatFormatting.stripFormatting(butterfly.getName().getString());
+        butterflyState.isEm = "emchmu".equals(name) || "em".equals(name);
+        butterflyState.isSpprinkles = "spprinkles".equals(name);
+        butterflyState.isRomeo = "Romeo".equals(name) || "RomeoSnowblitz".equals(name);
+        butterflyState.isDernevs = "dernevs".equals(name);
+        butterflyState.isEpiccool = "epiccool".equals(name);
+        butterflyState.isEthantianyu = "Ethantianyu".equals(name);
+        butterflyState.isTBK = "TBK".equals(name);
+        butterflyState.isMeatGrinder = "MeatGrinder".equals(name);
+        butterflyState.isZuper = "ZuperZ".equals(name);
+        butterflyState.isZuperShiny = "ZuperZShiny".equals(name);
         butterflyState.texture = butterfly.getVariant();
         butterflyState.flyingAnimationState.copyFrom(butterfly.butterflyAnimationState);
         butterflyState.idleAnimationState.copyFrom(butterfly.idlebutterflyAnimationState);
